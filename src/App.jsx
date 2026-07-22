@@ -41,12 +41,17 @@ import {
   Heart,
   Medal,
   Quote,
-  Maximize2
+  Maximize2,
+  HelpCircle,
+  PlayCircle,
+  ExternalLink,
+  Handshake,
+  Building
 } from 'lucide-react';
 
 // --- Configuration ---
-const CONTACT_EMAIL = "rahj@techrahj.com";
-const PHONE_NUMBER = "463-281-3454"; 
+const CONTACT_EMAIL = "roger.reed@vivint.com";
+const PHONE_NUMBER = "463-281-3435"; 
 const VIVINT_CORPORATE_SERVICE = "800-216-5232";
 const PRIMARY_AREA = "Serving Indiana & Nationwide";
 
@@ -137,8 +142,6 @@ const NEXTDOOR_REVIEWS = [
   "https://images.travelprox.com/techrahj/nd5.png"
 ];
 
-// --- Sub-Components ---
-
 const InquiryModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
@@ -158,7 +161,7 @@ const InquiryModal = ({ isOpen, onClose }) => {
             <iframe 
               id="JotFormIFrame-019c9390367b78dd8b000792e4ee30e01bf4" 
               title="Avery: Smart Home Advisor"
-              allowTransparency="true"
+              allowtransparency="true"
               allow="geolocation; microphone; camera; fullscreen"
               src="https://agent.jotform.com/019c9390367b78dd8b000792e4ee30e01bf4?embedMode=iframe&background=1&shadow=1"
               frameBorder="0" 
@@ -290,7 +293,69 @@ const PageHeader = ({ title, subtitle, icon: Icon }) => (
   </section>
 );
 
-// --- Main App ---
+const RealtorPartnerSection = ({ openInquiry }) => (
+  <section className="py-24 px-6 bg-slate-900 text-white relative overflow-hidden border-t border-slate-800">
+    <div className="absolute top-0 right-0 w-96 h-96 bg-[#FF5900]/10 rounded-full blur-[120px] pointer-events-none" />
+    <div className="max-w-7xl mx-auto relative z-10">
+      <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="inline-flex items-center space-x-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full mb-6">
+          <Handshake className="w-4 h-4 text-[#FF5900]" />
+          <span className="text-xs font-bold uppercase tracking-[0.3em] text-slate-300">Trusted Relationships</span>
+        </div>
+        <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter mb-6 leading-tight">
+          Featured Realtor <span className="text-[#FF5900]">Partner</span>
+        </h2>
+        <p className="text-slate-300 font-light text-base md:text-lg leading-relaxed">
+          I deeply value the relationships built with real estate professionals who choose to partner with me. I handle every customer with care and pride myself in doing the right thing for each client's unique needs and wants. I am thankful for those who choose to partner with me and entrust their clients to my care.
+        </p>
+      </div>
+
+      {/* Featured Partner Card */}
+      <div className="max-w-3xl mx-auto">
+        <div className="bg-slate-800/80 rounded-[40px] p-8 md:p-12 border border-slate-700/80 shadow-2xl backdrop-blur-md flex flex-col md:flex-row items-center justify-between gap-8 hover:border-[#FF5900]/40 transition-all">
+          <div className="flex items-center space-x-6 text-center md:text-left">
+            <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-[#FF5900] to-amber-600 flex items-center justify-center shrink-0 shadow-lg shadow-[#FF5900]/20">
+              <Building className="w-10 h-10 text-white" />
+            </div>
+            <div>
+              <div className="inline-block px-3 py-1 bg-[#FF5900]/20 text-[#FF5900] rounded-full text-[10px] font-black uppercase tracking-widest mb-2">
+                Featured Partner
+              </div>
+              <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-white mb-1">
+                Liz Marks-Strauss
+              </h3>
+              <p className="text-slate-400 text-sm font-medium">
+                F.C. Tucker Company • Real Estate Specialist
+              </p>
+            </div>
+          </div>
+
+          <a 
+            href="https://www.talktotucker.com/liz.marks-strauss?dpn=302107" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="w-full md:w-auto inline-flex items-center justify-center space-x-3 px-8 py-4 bg-[#FF5900] hover:bg-[#e04f00] text-white rounded-2xl font-black uppercase text-xs tracking-widest transition-all shadow-xl shadow-[#FF5900]/20 shrink-0 group"
+          >
+            <span>Visit Website</span>
+            <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </a>
+        </div>
+      </div>
+
+      {/* Partner Callout */}
+      <div className="mt-16 text-center">
+        <p className="text-slate-400 text-sm mb-4 font-medium">Are you a Real Estate Agent looking for a dedicated Smart Home & Security partner for your buyers?</p>
+        <button 
+          onClick={openInquiry} 
+          className="inline-flex items-center space-x-2 text-xs font-black uppercase tracking-widest text-[#FF5900] hover:text-white transition-colors underline decoration-2 underline-offset-8"
+        >
+          <span>Partner With Rahj Today</span>
+          <ChevronRight className="w-4 h-4" />
+        </button>
+      </div>
+    </div>
+  </section>
+);
 
 export default function App() {
   const [view, setView] = useState('home'); 
@@ -326,7 +391,7 @@ export default function App() {
   const openModal = () => { setModalOpen(true); setIsMobileMenuOpen(false); };
 
   const NavLinks = [
-    { name: 'Packages', view: 'packages' },
+    { name: 'How It Works', view: 'how-it-works' },
     { name: 'Hardware', view: 'products' },
     { name: 'About Rahj', view: 'about' }
   ];
@@ -407,13 +472,7 @@ export default function App() {
           </ScrollReveal>
         </div>
         <div className="relative w-full aspect-video sm:h-[400px] md:h-[600px] lg:h-[700px] bg-slate-900 border-t border-white/5">
-             {/* Swapped: Vidyard video now as Hero background */}
-             <iframe 
-                src="https://play.vidyard.com/wocFzyrv2ZcK1ALvvdw5vA?autoplay=1&loop=1&muted=1&controls=0" 
-                className="w-full h-full object-cover border-none" 
-                allow="autoplay; loop; fullscreen" 
-                title="Security Overview Hero" 
-             />
+             <iframe src="https://player.mediadelivery.net/embed/587199/84b6a08e-0dec-48b9-861a-a9558114e7f7?autoplay=true&loop=true&muted=true&controls=false&responsive=true" className="w-full h-full object-cover border-none" allow="autoplay;loop;" title="Hero" />
             <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#F5F5F7] to-transparent z-[2]" />
         </div>
       </section>
@@ -446,12 +505,11 @@ export default function App() {
       <section className="py-12 px-6 bg-[#F5F5F7]">
         <div className="max-w-5xl mx-auto">
           <div className="rounded-[48px] overflow-hidden shadow-2xl bg-black aspect-video relative group border border-slate-200">
-            {/* Swapped: Original hero video footage moved here */}
             <iframe 
-              src="https://player.mediadelivery.net/embed/587199/84b6a08e-0dec-48b9-861a-a9558114e7f7?autoplay=false&loop=true&muted=false&controls=true" 
+              src="https://play.vidyard.com/wocFzyrv2ZcK1ALvvdw5vA" 
               className="w-full h-full border-none" 
               allow="autoplay; fullscreen"
-              title="TechRahj Featurette"
+              title="TechRahj Security Overview"
             />
           </div>
         </div>
@@ -487,35 +545,94 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {/* Realtor Partner Section integrated into Home View */}
+      <RealtorPartnerSection openInquiry={openModal} />
     </>
   );
 
-  const PackagesView = () => (
+  const HowItWorksView = () => (
     <>
-      <PageHeader title="Smart Packages" subtitle="Industry-leading security tailored to your property." icon={Settings} />
-      <section className="py-24 px-6 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-slate-900">
-          {[
-            { name: "Essentials", features: ["Smart Hub", "Entry Sensors", "Smart Lock", "Professional Install"], color: "bg-slate-50" },
-            { name: "Video Pro", features: ["DBC Pro", "Outdoor Pro", "AI Deterrence", "Professional Install"], color: "bg-white border-slate-200 border-2 shadow-xl scale-[1.05] z-10" },
-            { name: "Complete Defense", features: ["360 Security", "Thermostat", "Smoke Safety", "Professional Install"], color: "bg-slate-900 text-white" }
-          ].map((pkg, i) => (
-            <div key={i} className={`p-10 rounded-[40px] flex flex-col justify-between ${pkg.color}`}>
-              <div>
-                <h4 className="text-2xl font-black uppercase mb-8 leading-none tracking-tighter">{pkg.name}</h4>
-                <div className="space-y-4 mb-10">
-                  {pkg.features.map(f => (
-                    <div key={f} className={`flex items-center space-x-3 text-sm`}>
-                      <Check className="w-4 h-4 text-[#FF5900] shrink-0" />
-                      <span>{f}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <button onClick={() => openModal()} className="w-full py-5 bg-[#FF5900] text-white rounded-2xl font-black uppercase text-xs tracking-widest transition-transform hover:scale-105 active:scale-95">Request Design</button>
+      <PageHeader 
+        title="How It Works" 
+        subtitle="Watch the full system video tutorial to learn how Rahj customizes and deploys your Vivint security ecosystem." 
+        icon={PlayCircle} 
+      />
+      
+      <section className="py-24 px-6 max-w-6xl mx-auto text-slate-900">
+        <ScrollReveal>
+          {/* Main Video Tutorial Container */}
+          <div className="mb-16">
+            <div className="text-center mb-8">
+              <span className="text-[12px] font-black uppercase text-[#FF5900] tracking-[0.4em] mb-2 block">Comprehensive Walkthrough</span>
+              <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-slate-900">System Video Tutorial</h2>
             </div>
-          ))}
-        </div>
+            
+            <div className="rounded-[48px] overflow-hidden shadow-2xl aspect-video border-8 border-white bg-black relative group shadow-slate-900/10">
+              <iframe 
+                src="https://player.mediadelivery.net/embed/587199/eaa2d055-1343-4c49-bb9d-3ee2852d574c?autoplay=false&loop=false&muted=false&controls=true&responsive=true" 
+                className="w-full h-full border-none" 
+                allow="autoplay; fullscreen"
+                title="Vivint System Video Tutorial"
+              />
+            </div>
+          </div>
+
+          {/* Contact Details & New Customer Call to Action */}
+          <div className="bg-white rounded-[48px] p-8 md:p-14 border border-slate-200 shadow-xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
+            
+            <div className="max-w-3xl mx-auto text-center space-y-8 relative z-10">
+              <div className="inline-flex items-center space-x-2 bg-orange-50 border border-orange-200 px-5 py-2 rounded-full">
+                <HelpCircle className="w-4 h-4 text-[#FF5900]" />
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-800">Have Questions or Need System Advice?</span>
+              </div>
+
+              <h3 className="text-2xl md:text-4xl font-black uppercase tracking-tighter text-slate-900">
+                Direct Contact & Support With Rahj
+              </h3>
+
+              <p className="text-slate-600 font-light text-base md:text-lg leading-relaxed">
+                Whether you want to fine-tune your equipment list, request a custom home layout, or ask technical questions about camera placement, reach out directly to Rahj anytime.
+              </p>
+
+              {/* Contact Information Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 max-w-xl mx-auto">
+                <a 
+                  href={`tel:${PHONE_NUMBER}`} 
+                  className="flex items-center justify-center space-x-3 bg-slate-900 hover:bg-[#FF5900] text-white p-5 rounded-2xl transition-all font-bold text-sm shadow-md"
+                >
+                  <Phone className="w-5 h-5 text-[#FF5900] group-hover:text-white" />
+                  <div className="text-left">
+                    <p className="text-[10px] font-black uppercase text-slate-400 leading-none">Call or Text</p>
+                    <p className="text-base font-black tracking-wider text-white">{PHONE_NUMBER}</p>
+                  </div>
+                </a>
+
+                <a 
+                  href={`mailto:${CONTACT_EMAIL}`} 
+                  className="flex items-center justify-center space-x-3 bg-slate-100 hover:bg-slate-200 text-slate-900 p-5 rounded-2xl transition-all font-bold text-sm border border-slate-200 shadow-sm"
+                >
+                  <Mail className="w-5 h-5 text-[#FF5900]" />
+                  <div className="text-left">
+                    <p className="text-[10px] font-black uppercase text-slate-400 leading-none">Direct Email</p>
+                    <p className="text-sm font-bold tracking-tight text-slate-900">{CONTACT_EMAIL}</p>
+                  </div>
+                </a>
+              </div>
+
+              {/* Get Started Button */}
+              <div className="pt-8 border-t border-slate-100">
+                <button 
+                  onClick={() => openModal()} 
+                  className="w-full sm:w-auto px-14 py-6 bg-[#FF5900] hover:bg-[#e04f00] text-white rounded-full font-black uppercase tracking-widest text-sm shadow-2xl shadow-[#FF5900]/30 hover:scale-105 active:scale-95 transition-all"
+                >
+                  Get Started As A New Customer
+                </button>
+              </div>
+            </div>
+          </div>
+        </ScrollReveal>
       </section>
     </>
   );
@@ -526,15 +643,7 @@ export default function App() {
       <section className="py-24 px-6 max-w-7xl mx-auto">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {PRODUCTS.map((item, i) => (
-            <div key={i} onClick={() => setSelectedProduct(item)} className="group bg-white border border-slate-200 rounded-[24px] p-8 text-center hover:shadow-xl transition-all cursor-pointer flex flex-col items-center">
-              <div className="w-32 h-32 mb-6 overflow-hidden flex items-center justify-center">
-                <img src={item.img} alt={item.name} className="w-full h-full object-contain group-hover:scale-110 transition-transform" />
-              </div>
-              <h4 className="text-[10px] font-bold uppercase text-slate-900 mb-1 leading-tight tracking-widest">{item.name}</h4>
-            </div>
-          ))}
-        </div>
-      </section>
+            <div key={i} onClick={() => setSelectedProduct(item)} className="group bg-white border border-slate-200 rounded-[24px] p-8 text-center hover:shadow-xl transition-all cursor-pointer flex flex-col items-center"><div className="w-32 h-32 mb-6 overflow-hidden flex items-center justify-center"><img src={item.img} alt={item.name} className="w-full h-full object-contain group-hover:scale-110 transition-transform" /></div><h4 className="text-[10px] font-bold uppercase text-slate-900 mb-1 leading-tight tracking-widest">{item.name}</h4></div>))}</div></section>
     </>
   );
 
@@ -596,10 +705,7 @@ export default function App() {
       <section className="pt-24 max-w-7xl mx-auto relative px-6">
         <div className="absolute top-0 right-0 w-1/3 h-1/2 bg-orange-50/50 rounded-full blur-[120px] -z-10" />
         
-        {/* Main Grid: Split Profile and Bio */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start mb-24">
-          
-          {/* Left Column: Profile & Achievement Badge */}
           <div className="lg:col-span-5 flex flex-col items-center lg:items-start space-y-8">
             <div className="relative w-full max-w-[320px] sm:max-w-none">
               <div className="aspect-[4/5] rounded-[48px] overflow-hidden bg-white shadow-2xl border border-slate-100 p-2 md:p-3">
@@ -623,7 +729,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* Right Column: Bio Content & Daycare Video */}
           <div className="lg:col-span-7 space-y-12">
             <div>
               <span className="text-[12px] font-black uppercase text-[#FF5900] mb-4 block tracking-[0.5em] animate-pulse">Meet Your Technician</span>
@@ -646,7 +751,6 @@ export default function App() {
               </div>
             </div>
             
-            {/* Align Video Directly under Bio for desktop clarity */}
             <div className="space-y-8">
               <div className="flex items-center space-x-4">
                 <h4 className="text-[11px] font-black uppercase text-slate-400 tracking-[0.4em] whitespace-nowrap">Indiana News Feature</h4>
@@ -660,10 +764,8 @@ export default function App() {
           </div>
         </div>
 
-        {/* Full-width Row for Reviews: Better desktop alignment */}
         <ReviewCarousel onSelectReview={(url) => setSelectedReview(url)} />
 
-        {/* Final CTA Centered below carousel */}
         <div className="py-24 text-center">
             <button onClick={() => openModal()} className="px-20 py-8 bg-slate-900 text-white rounded-full font-black uppercase tracking-widest hover:bg-[#FF5900] hover:scale-105 transition-all shadow-2xl shadow-slate-900/20 active:scale-95">
                 Get Started With Rahj
@@ -675,7 +777,7 @@ export default function App() {
 
   const renderView = () => {
     switch (view) {
-      case 'packages': return <PackagesView />;
+      case 'how-it-works': return <HowItWorksView />;
       case 'products': return <ProductsView />;
       case 'about': return <AboutView />;
       default: return <HomeView />;
@@ -705,7 +807,7 @@ export default function App() {
               <Home className="w-7 h-7 text-slate-900" />
               <div className="flex flex-col text-left">
                 <span className="text-slate-900 font-black">TechRahj.com • Authorized Vivint Dealer</span>
-                <span className="text-[9px] text-slate-400 normal-case font-medium">National Smart Home Security Provider</span>
+                <span className="text-[9px] text-slate-[#8E8E93] normal-case font-medium">National Smart Home Security Provider</span>
               </div>
             </div>
             <div className="text-[10px] text-slate-400 max-w-lg mx-auto block mt-4 leading-relaxed font-sans normal-case">
