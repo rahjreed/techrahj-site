@@ -4,7 +4,7 @@ import { IMG_RAHJ_PROFILE, PHONE_NUMBER, VIVINT_CORPORATE_SERVICE, VivintLogo, t
 import './costa-rica.css';
 
 export default function CostaRica() {
-  useEffect(() => { document.title = 'Help Roger & Sarah Reach Costa Rica | Roger With Vivint'; }, []);
+  useEffect(() => { document.title = 'Help Roger & Sarah Reach Costa Rica | Tech Rahj'; }, []);
   return <div className="costa-page">
     <header className="costa-header"><a href="/#home" className="costa-brand"><VivintLogo className="w-24 h-7 text-white"/><span>ROGER REED<small>SMART HOME EXPERT</small></span></a><a href={`tel:${PHONE_NUMBER}`}><Phone size={18}/> {PHONE_NUMBER}</a></header>
     <main>
