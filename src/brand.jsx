@@ -1,18 +1,28 @@
 import React from 'react';
 export const PHONE_NUMBER = '463-281-3454';
 export const VIVINT_CORPORATE_SERVICE = '800-216-5232';
-export const INSTAGRAM_URL = '';
-export const TIKTOK_URL = '';
+export const INSTAGRAM_URL = 'https://www.instagram.com/rogerwithvivint';
+export const TIKTOK_URL = 'https://www.tiktok.com/@rogerwithvivint';
 export const SOCIAL_HANDLE = '';
 export const IMG_RAHJ_PROFILE = 'https://images.travelprox.com/techrahj/Rahjvivint.png';
 export const IMG_PRO_INSTALL = 'https://www.vivint.com/sites/default/files/styles/desktop_1600_hq/public/image/2024-01/ProInstall-1-Full-1600.jpg.webp?itok=FY9zy1nT';
 export const triggerTextMsg = (note = 'a smart home consultation') => {
   window.location.href = `sms:14632813454?body=${encodeURIComponent('I saw your website and I am interested in: ' + note)}`;
 };
-// Tech Rahj personal branding (legacy export name is retained for internal compatibility).
-export const VivintLogo = ({className="h-6 text-white"}) => (
- <span className={className} style={{display:'inline-flex',alignItems:'center',gap:3,fontSize:15,fontWeight:950,letterSpacing:'.02em',whiteSpace:'nowrap'}}>TECH <span style={{color:'#ff791f'}}>RAHJ</span></span>
+export const VivintLogo = ({ className = "h-6 text-white" }) => (
+  <svg viewBox="0 0 118 30" fill="currentColor" className={className} xmlns="http://www.w3.org/2000/svg">
+    <path d="M12.8 19.8L7.4 5.2H2.2L10.3 24.8H15.3L23.4 5.2H18.2L12.8 19.8Z" />
+    <path d="M26.2 5.2H31.1V24.8H26.2V5.2Z" />
+    <path d="M41.7 19.8L36.3 5.2H31.1L39.2 24.8H44.2L52.3 5.2H47.1L41.7 19.8Z" />
+    <path d="M55.1 5.2H60V24.8H55.1V5.2Z" />
+    <path d="M64.9 5.2H69.8V8.6C71.3 6.2 74.1 4.8 77.1 4.8C83.2 4.8 86.8 8.8 86.8 15.3V24.8H81.9V15.7C81.9 11.5 79.5 8.9 75.4 8.9C71.3 8.9 69.8 11.8 69.8 15.7V24.8H64.9V5.2Z" />
+    <path d="M96.7 9.1H92.2V5.2H96.7V0H101.6V5.2H107.5V9.1H101.6V18.7C101.6 20.9 102.6 21.6 104.8 21.6C105.8 21.6 106.8 21.4 107.7 21V24.8C106.3 25.2 104.6 25.4 103.1 25.4C98.4 25.4 96.7 23.3 96.7 19.1V9.1Z" />
+    <path d="M110.5 25.4H117.8V17.8L110.5 25.4Z" fill="#FF5900" />
+    <path d="M110.5 13.9C110.5 13.9 113.6 14.1 115.5 16L117.8 13.7C115.1 11 110.5 10.8 110.5 10.8V13.9Z" fill="#FF5900" />
+    <path d="M110.5 6.9C110.5 6.9 116.1 7.2 119.5 10.6L121.8 8.3C117.4 3.9 110.5 3.8 110.5 3.8V6.9Z" fill="#FF5900" />
+  </svg>
 );
+
 export const InstagramIcon = ({ className = "w-4 h-4" }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
