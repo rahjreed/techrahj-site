@@ -1,6 +1,12 @@
 import React, {lazy,Suspense} from 'react';
 import {isTruckPath} from './truck.js';
+import {isHolidayPath} from './holiday.js';
 import PwaStatus from './PwaStatus.jsx';
 const Hub=lazy(()=>import('./Hub.jsx'));
 const TruckLanding=lazy(()=>import('./TruckLanding.jsx'));
-export default function App(){return <><PwaStatus/><Suspense fallback={<p role="status" style={{padding:24}}>Loading Roger Reed's customer resources…</p>}>{isTruckPath(window.location.pathname)?<TruckLanding/>:<Hub/>}</Suspense></>;}
+const TikTokPromo=lazy(()=>import('./TikTokPromo.jsx'));
+const CostaRica=lazy(()=>import('./CostaRica.jsx'));
+export default function App(){
+ const path=window.location.pathname;
+ return <><PwaStatus/><Suspense fallback={<p role="status" style={{padding:24}}>Loading Tech Rahj…</p>}>{/^\/tiktok(?:\/index\.html|\/)?$/.test(path)?<TikTokPromo/>:/^\/costa-rica(?:\.html|\/(?:index\.html)?)?$/.test(path)?<CostaRica/>:isHolidayPath(path)?<TruckLanding holiday/>:isTruckPath(path)?<TruckLanding/>:<Hub/>}</Suspense></>;
+}
