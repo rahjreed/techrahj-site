@@ -18,7 +18,7 @@ return <>
       <section className="py-20 px-6 max-w-6xl mx-auto">
         <div className="text-center max-w-xl mx-auto mb-12">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#00D2B4]">FIND YOUR FIT</span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mt-1">Vivint Smart Home Hardware</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white mt-1">Smart Home Security Equipment</h2>
           <p className="text-slate-400 text-xs mt-1">Select any equipment item to explore options or text Roger directly. Confirm current models, features, and availability with Roger.</p>
         </div>
 

@@ -23,7 +23,7 @@ export function phoneIsValid(phone) {
 export function contactScript(customer, entry) {
   const friend = entry.name.trim() || '[Friend]';
   const name = customer.name.trim() || '[Customer]';
-  const intro = `Hey ${friend}, this is Roger with Vivint. I just finished installing ${name}'s new smart home security system. They thought you might appreciate learning about what we offer.`;
+  const intro = `Hey ${friend}, this is Roger from TechRahj. I just finished installing ${name}'s new smart home security system. They thought you might appreciate learning about what we offer.`;
   const endings = {
     'Call & Group Text': 'I wanted to introduce myself in a group text with them and see if you would be interested in a quick conversation.',
     'Phone Call': 'I am calling to introduce myself. Is now a good time for a quick conversation about smart home protection?',
@@ -36,10 +36,10 @@ export function contactScript(customer, entry) {
 export function buildEmail(customer, entries) {
   // Subject values stay on one line; the body intentionally preserves line breaks.
   const subjectName = customer.name.trim().replace(/[\r\n]+/g, ' ');
-  const subject = `New Vivint Referrals — ${subjectName} — ${entries.length} Friends`;
+  const subject = `New TechRahj Security Referrals — ${subjectName} — ${entries.length} Friends`;
   const body = [
-    'NEW VIVINT CUSTOMER REFERRALS', '', 'EXISTING CUSTOMER',
-    `Name: ${customer.name.trim()}`, `Vivint Service Number: ${customer.service.trim()}`, '',
+    'NEW SECURITY CUSTOMER REFERRALS', '', 'EXISTING CUSTOMER',
+    `Name: ${customer.name.trim()}`, `Security Service Number: ${customer.service.trim()}`, '',
     `TOTAL REFERRALS: ${entries.length}`, '',
     ...entries.flatMap((entry, index) => [
       `REFERRAL #${index + 1}`, `Name: ${entry.name.trim()}`, `Phone: ${entry.phone.trim()}`,

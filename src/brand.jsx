@@ -1,6 +1,6 @@
 import React from 'react';
 export const PHONE_NUMBER = '463-281-3454';
-export const VIVINT_CORPORATE_SERVICE = '800-216-5232';
+export const PROVIDER_SUPPORT_PHONE = '800-216-5232';
 export const INSTAGRAM_URL = 'https://www.instagram.com/rogerwithvivint';
 export const TIKTOK_URL = 'https://www.tiktok.com/@rogerwithvivint';
 export const SOCIAL_HANDLE = '';
@@ -9,18 +9,8 @@ export const IMG_PRO_INSTALL = 'https://www.vivint.com/sites/default/files/style
 export const triggerTextMsg = (note = 'a smart home consultation') => {
   window.location.href = `sms:14632813454?body=${encodeURIComponent('I saw your website and I am interested in: ' + note)}`;
 };
-export const VivintLogo = ({ className = "h-6 text-white" }) => (
-  <svg viewBox="0 0 118 30" fill="currentColor" className={className} xmlns="http://www.w3.org/2000/svg">
-    <path d="M12.8 19.8L7.4 5.2H2.2L10.3 24.8H15.3L23.4 5.2H18.2L12.8 19.8Z" />
-    <path d="M26.2 5.2H31.1V24.8H26.2V5.2Z" />
-    <path d="M41.7 19.8L36.3 5.2H31.1L39.2 24.8H44.2L52.3 5.2H47.1L41.7 19.8Z" />
-    <path d="M55.1 5.2H60V24.8H55.1V5.2Z" />
-    <path d="M64.9 5.2H69.8V8.6C71.3 6.2 74.1 4.8 77.1 4.8C83.2 4.8 86.8 8.8 86.8 15.3V24.8H81.9V15.7C81.9 11.5 79.5 8.9 75.4 8.9C71.3 8.9 69.8 11.8 69.8 15.7V24.8H64.9V5.2Z" />
-    <path d="M96.7 9.1H92.2V5.2H96.7V0H101.6V5.2H107.5V9.1H101.6V18.7C101.6 20.9 102.6 21.6 104.8 21.6C105.8 21.6 106.8 21.4 107.7 21V24.8C106.3 25.2 104.6 25.4 103.1 25.4C98.4 25.4 96.7 23.3 96.7 19.1V9.1Z" />
-    <path d="M110.5 25.4H117.8V17.8L110.5 25.4Z" fill="#FF5900" />
-    <path d="M110.5 13.9C110.5 13.9 113.6 14.1 115.5 16L117.8 13.7C115.1 11 110.5 10.8 110.5 10.8V13.9Z" fill="#FF5900" />
-    <path d="M110.5 6.9C110.5 6.9 116.1 7.2 119.5 10.6L121.8 8.3C117.4 3.9 110.5 3.8 110.5 3.8V6.9Z" fill="#FF5900" />
-  </svg>
+export const SecurityLogo = ({ className = "h-6 text-white" }) => (
+  <span className={className} style={{display:"inline-flex",alignItems:"center",width:"auto",fontWeight:850,letterSpacing:"-.035em",fontSize:"21px",whiteSpace:"nowrap"}}>Tech<span style={{color:"#ff9142"}}>Rahj</span></span>
 );
 
 export const InstagramIcon = ({ className = "w-4 h-4" }) => (
@@ -60,10 +50,10 @@ export const PRODUCTS = [
     features: ["Keyless entry options", "Household access planning", "Door compatibility consultation"]
   },
   {
-    name: "Vivint Smart Hub",
+    name: "Smart Security Hub",
     desc: "Command Center",
     img: "https://www.vivint.com/sites/default/files/styles/square_hq_280x280/public/image/2023-12/Carousel_smartcontrol.png.webp?itok=08uMPQGz",
-    longDesc: "A central place to interact with your Vivint system. Ask Roger how the hub connects the equipment selected for your home.",
+    longDesc: "A central place to interact with your security system. Ask Roger how the hub connects the equipment selected for your home.",
     features: ["Central system controls", "Connected equipment", "Personal installation walkthrough"]
   },
   {

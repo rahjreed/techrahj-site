@@ -31,9 +31,9 @@ export default function TravelPerks() {
   const remaining = vegasTimeLeft(start, now);
   const eligibleToView = online && !contentOutdated;
   const rewardText = remaining.expired ? 'My local 90-day window ended. I would like to ask about current travel offers.' : 'I would like to ask about the Las Vegas featured getaway and how my referral can qualify.';
-  const sms = `sms:14632813454?body=${encodeURIComponent(`Hi Roger! ${rewardText}\n\nMy name:\nMy Vivint service number (if applicable):\nMy phone number:`)}`;
+  const sms = `sms:14632813454?body=${encodeURIComponent(`Hi Roger! ${rewardText}\n\nMy name:\nMy security service number (if applicable):\nMy phone number:`)}`;
   return <section className="travel-section vegas-feature content-width" aria-labelledby="travel-heading">
-    <div className="travel-heading"><span className="eyebrow"><Plane size={18}/> FEATURED GETAWAY · LAS VEGAS</span><h2 id="travel-heading">Your Referral Could Take You to Vegas.</h2><p>One clear goal: refer one qualifying homeowner who becomes an eligible installed Vivint customer, and ask about a Las Vegas hotel getaway paid for by Roger.</p></div>
+    <div className="travel-heading"><span className="eyebrow"><Plane size={18}/> FEATURED GETAWAY · LAS VEGAS</span><h2 id="travel-heading">Your Referral Could Take You to Vegas.</h2><p>One clear goal: refer one qualifying homeowner who becomes an eligible installed security customer, and ask about a Las Vegas hotel getaway paid for by Roger.</p></div>
     <div className="vegas-feature-layout">
       <div className="vegas-image"><img src={vegas.image} alt={vegas.alt} loading="lazy"/><span><MapPin size={15}/> Las Vegas, Nevada</span></div>
       <div className="vegas-offer">
@@ -41,7 +41,7 @@ export default function TravelPerks() {
         <h3>Hotel + hotel taxes covered.*</h3>
         <p>Imagine the Bellagio fountains, Fremont Street's light show, the High Roller observation wheel, and the energy of the Las Vegas Strip.</p>
         <div className="vegas-inclusions"><div><Check size={18}/><span>Eligible promotional hotel accommodations</span></div><div><Check size={18}/><span>Included hotel taxes and mandatory resort fees</span></div><div><Plane size={18}/><span>You handle travel to Las Vegas, meals, activities and other personal expenses</span></div></div>
-        <p className="vegas-terms-short">This is Roger's independently arranged customer promotion, not a Vivint corporate offer. Dates, number of hotel nights, package availability, eligibility, and any required presentations must be confirmed in writing before you rely on the offer.</p>
+        <p className="vegas-terms-short">This is Roger's independently arranged customer promotion, not a security provider corporate offer. Dates, number of hotel nights, package availability, eligibility, and any required presentations must be confirmed in writing before you rely on the offer.</p>
       </div>
     </div>
     {eligibleToView ? <>

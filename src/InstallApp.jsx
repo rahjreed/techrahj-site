@@ -24,7 +24,7 @@ export default function InstallApp() {
         <button className="text-button" type="button" aria-expanded={guideVisible} aria-controls={guideId} onClick={() => setShowGuide(!showGuide)}>{guideVisible ? 'Hide installation options' : 'Installation options'}</button>
       </div>}
       <p role="status" className="install-status">{state.notice}</p>
-      {guideVisible && <div id={guideId} className="install-guide"><h3><Share2 size={18} /> {state.ios ? 'Add Roger with Safari' : 'Installation options'}</h3>{state.ios ? <p>In <strong>Safari</strong>, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> → <strong>Add</strong>. Turn on <strong>Open as Web App</strong> if shown.</p> : <p>In Chrome on Android, open <strong>⋮</strong> → <strong>Add to Home screen</strong> / <strong>Install app</strong>, if offered. Using an in-app browser? Open this page in Chrome. Already installed? Look for Roger on your Home Screen.</p>}</div>}
+      {guideVisible && <div id={guideId} className="install-guide"><h3><Share2 size={18} /> {state.ios ? 'Add TechRahj with Safari' : 'Installation options'}</h3>{state.ios ? <p>In <strong>Safari</strong>, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> → <strong>Add</strong>. Turn on <strong>Open as Web App</strong> if shown.</p> : <p>In Chrome on Android, open <strong>⋮</strong> → <strong>Add to Home screen</strong> / <strong>Install app</strong>, if offered. Using an in-app browser? Open this page in Chrome. Already installed? Look for Roger on your Home Screen.</p>}</div>}
     </>}
   </section>;
 }

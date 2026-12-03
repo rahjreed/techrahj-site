@@ -21,7 +21,7 @@ try {
   // A real built directory entry must carry truck metadata without JavaScript or a hosting rewrite.
   const html = await readFile(new URL('../dist/truck/index.html', import.meta.url), 'utf8');
   assert.ok(html.includes(`<title>${TRUCK_TITLE}</title>`));
-  assert.ok(html.includes('https://rogerwithvivint.com/truck'));
+  assert.ok(html.includes('https://techrahj.com/truck'));
   assert.ok(!html.includes('/src/main.jsx'));
   for (const path of ['/truck', '/truck/', '/truck/index.html', '/truck.html']) {
     const response = await page.goto(`${base}${path}`, { waitUntil: 'domcontentloaded' });
@@ -33,7 +33,7 @@ try {
     assert.equal(await page.title(), TRUCK_TITLE);
   }
   assert.ok((await page.locator('meta[name="description"]').getAttribute('content')).includes('Scanned Roger'));
-  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://rogerwithvivint.com/truck');
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://techrahj.com/truck');
   await page.evaluate(() => {
     window.protocolRequests = [];
     document.addEventListener('click', event => {

@@ -41,13 +41,13 @@ export default function InsuranceForm() {
     if (!validate()) return;
     setPrepared(true);
     const success = await copyText(copyDetailsText(email));
-    setNotice(success ? 'Details copied. Paste them into an email to roger.reed@vivint.com, review, and send when ready.' : 'Copy is unavailable. Select and copy the complete details below.');
+    setNotice(success ? 'Details copied. Paste them into the email draft addressed to Roger, review, and send when ready.' : 'Copy is unavailable. Select and copy the complete details below.');
     setManualCopy(!success);
   }
 
   return <div className="narrow-width section-padding insurance-workspace">
     <div className="section-intro"><span className="eyebrow"><ShieldCheck size={20} /> A LITTLE MORE PEACE OF MIND</span><h1>Save on Home Insurance</h1><p>Your smart home may be eligible for insurance discounts. Request a complimentary review to explore your options.</p></div>
-    <div className="insurance-disclosure"><p>Discounts, savings, and coverage approval are not guaranteed. Insurance quotes are provided by appropriately licensed insurance professionals, not by Vivint.</p><p>This request is addressed to Roger Reed. This website does not forward your information to an insurance partner. Any later sharing with a partner requires your separate authorization.</p></div>
+    <div className="insurance-disclosure"><p>Discounts, savings, and coverage approval are not guaranteed. Insurance quotes are provided by appropriately licensed insurance professionals, not by the security provider or TechRahj.</p><p>This request is addressed to Roger Reed. This website does not forward your information to an insurance partner. Any later sharing with a partner requires your separate authorization.</p></div>
     <p className="privacy-note">Only enter your contact information and property address. Do not include Social Security numbers, dates of birth, policy numbers, or other sensitive information. Form entries stay in this page’s memory and are cleared when you refresh or leave the site.</p>
     <form ref={form} onSubmit={openEmail} noValidate className="form-card" onInput={event => { event.target.setCustomValidity?.(''); setPrepared(false); setManualCopy(false); setNotice(''); }}>
       <h2>Your savings review request</h2><p className="field-hint">All fields are required. No request is sent by this website.</p>
@@ -57,7 +57,7 @@ export default function InsuranceForm() {
       </div>)}</div>
       <div className="insurance-actions"><button type="submit" className="primary-button"><Mail size={18} /> Open Email to Request Savings Review</button><button type="button" className="secondary-button" onClick={copy}><Copy size={18} /> Copy Details</button></div>
       <a ref={emailLink} href={email.url} hidden aria-hidden="true" tabIndex={-1}>Open insurance email draft</a>
-      <p className="field-hint">Your email app opens a draft to roger.reed@vivint.com. You decide when to send. If the app does not open or the draft is incomplete, use Copy Details.</p>
+      <p className="field-hint">Your email app opens a draft addressed to Roger's existing work email. You decide when to send. If the app does not open or the draft is incomplete, use Copy Details.</p>
       <p role="status" className="form-notice">{notice}</p>
       {prepared && <details className="email-preview" open={manualCopy || undefined}><summary>View complete insurance request</summary><textarea aria-label="Complete insurance request email" readOnly rows={14} value={copyDetailsText(email)} onFocus={event => event.target.select()} /></details>}
     </form>

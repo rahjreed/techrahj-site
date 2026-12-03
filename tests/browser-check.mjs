@@ -27,7 +27,7 @@ try {
   await page.getByRole('heading', { name: 'Good neighbors. Safer homes.' }).waitFor();
   assert.equal(await page.locator('.mobile-referral-bar').count(), 0);
   await page.getByLabel('Your full name', { exact: true }).fill('Test & Family — O’Neil');
-  await page.getByLabel('Vivint service number', { exact: true }).fill('TEST-001');
+  await page.getByLabel('security service number', { exact: true }).fill('TEST-001');
   await page.getByRole('button', { name: 'REVIEW REFERRALS' }).click();
   assert.equal(await page.getByRole('heading', { name: 'Review your introductions.' }).count(), 0, 'incomplete referral must not pass');
   async function fillFriend(index) {
