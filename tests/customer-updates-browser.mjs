@@ -37,7 +37,7 @@ try {
   }
   console.log('PASS: six destination cards, SMS payloads, correct recipient, and real Clipboard API.');
   await navigate('refer');
-  const rewards = page.getByRole('heading', { name: 'Earn $200 Toward Your Vivint Bill for Every Qualified Referral!' });
+  const rewards = page.getByRole('heading', { name: 'Earn $200 Toward Your Security Bill for Every Qualified Referral!' });
   await rewards.waitFor();
   assert.ok((await rewards.boundingBox()).y < (await page.locator('.referral-workspace form').boundingBox()).y);
   await page.getByLabel('Your full name', { exact: true }).fill('Referral Customer');

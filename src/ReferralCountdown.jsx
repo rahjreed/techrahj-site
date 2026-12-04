@@ -21,6 +21,6 @@ export default function ReferralCountdown({now}) {
  return <div className={'referral-countdown'+(active?'':' referral-countdown-ended')}>
   <div className="referral-countdown-heading"><Clock3 size={21} aria-hidden="true"/><div><strong>{active?'$300 REFERRAL BONUS ENDS JANUARY 20':'$300 REFERRAL BONUS HAS ENDED'}</strong><span>{active?'The qualified-referral credit is scheduled to return to $200 on January 20, 2027 at 12:00 a.m. Eastern.':'The advertised referral credit is now $200 per qualified referral.'}</span></div></div>
   {active&&<div className="referral-countdown-units" role="timer" aria-label={parts[0]+' days, '+parts[1]+' hours, '+parts[2]+' minutes, '+parts[3]+' seconds remaining'}>{parts.map((value,i)=><div className="referral-countdown-unit" key={i}><strong>{String(value).padStart(2,'0')}</strong><span>{['DAYS','HOURS','MIN','SEC'][i]}</span></div>)}</div>}
-  <small>Referral rewards are subject to Vivint’s current program terms, qualification, approval, and changes. Confirm the offer with Roger before relying on it.</small>
+  <small>Referral rewards are subject to the security provider’s current program terms, qualification, approval, and changes. Confirm the offer with Roger before relying on it.</small>
  </div>;
 }

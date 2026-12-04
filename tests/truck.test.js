@@ -11,6 +11,6 @@ test('truck text link preserves the requested QR starter message and recipient',
   const url = new URL(TRUCK_SMS_URL);
   assert.equal(url.protocol, 'sms:');
   assert.equal(url.pathname, '14632813454');
-  assert.equal(url.searchParams.get('body'), "Hey Roger! I scanned the QR code on your Vivint truck. I'd like to learn about the special options available when working directly with you.");
+  assert.equal(url.searchParams.get('body'), "Hey Roger! I scanned the QR code on your security service truck. I'd like to learn about the special options available when working directly with you.");
   assert.equal(url.searchParams.get('body'), TRUCK_SMS_MESSAGE);
 });

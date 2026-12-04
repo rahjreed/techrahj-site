@@ -15,7 +15,7 @@ function environment({ ios = false, installed = false, desktopIPad = false } = {
 }
 
 test('manifest launches the customer homepage, has standalone identity, and proper PNG dimensions', async () => {
-  assert.equal(appManifest.name, 'Roger With Vivint');
+  assert.equal(appManifest.name, 'TechRahj | Smart Security Expert');
   assert.equal(appManifest.short_name, 'Roger');
   assert.equal(appManifest.start_url, '/#home');
   assert.equal(appManifest.scope, '/');

@@ -43,7 +43,7 @@ try {
   const manifestResponse = await page.request.get(`${server.origin}/manifest.webmanifest`);
   assert.match(manifestResponse.headers()['content-type'], /manifest\+json/);
   const manifest = await manifestResponse.json();
-  assert.equal(manifest.name, 'Roger With Vivint');
+  assert.equal(manifest.name, 'TechRahj | Smart Security Expert');
   assert.equal(manifest.start_url, '/#home');
   assert.equal(manifest.display, 'standalone');
   const workerResponse = await page.request.get(`${server.origin}/sw.js`);
@@ -98,7 +98,7 @@ try {
 
   await navigate('refer');
   await page.getByLabel('Your full name', { exact: true }).fill('PWA Synthetic Private Customer');
-  await page.getByLabel('Vivint service number', { exact: true }).fill('PWA-PRIVATE-001');
+  await page.getByLabel('security service number', { exact: true }).fill('PWA-PRIVATE-001');
   await page.getByRole('button', { name: 'ADD ANOTHER FRIEND' }).click();
   await context.setOffline(true);
   await page.getByText('Current referral reward terms require an online, up-to-date app.', { exact: false }).waitFor();
@@ -190,7 +190,7 @@ try {
   await iphone.locator('.install-card').waitFor();
   assert.equal(await iphone.locator('.install-guide').count(), 0, 'Safari steps are also opt-in');
   await iphone.getByRole('button', { name: 'Download App', exact: true }).click();
-  await iphone.getByRole('heading', { name: 'Add Roger with Safari' }).waitFor();
+  await iphone.getByRole('heading', { name: 'Add TechRahj with Safari' }).waitFor();
   await iphone.getByText('Add to Home Screen', { exact: true }).waitFor();
   assert.equal(await iphone.locator('.install-guide').isVisible(), true);
   await iphone.locator('.install-card').screenshot({ path: 'test-results/pwa-ios-guide.png' });

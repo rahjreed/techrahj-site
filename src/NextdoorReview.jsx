@@ -11,8 +11,8 @@ export function NextdoorReviewLink({children='LEAVE ROGER A NEXTDOOR REVIEW',cla
 export default function NextdoorReview(){
  return <section className="nextdoor-review-page narrow-width section-padding" aria-labelledby="nextdoor-review-heading">
   <span className="eyebrow"><Star size={18}/> A SMALL FAVOR FROM ROGER</span>
-  <h1 id="nextdoor-review-heading">Enjoying Your Vivint Setup? Tell Your Neighbors! 🌟</h1>
-  <p>Reviews from real customers help neighbors know what to expect when they work with me. If I installed your Vivint system, I'd appreciate you sharing your honest experience on my Tech Rahj Home Security Nextdoor page.</p>
+  <h1 id="nextdoor-review-heading">Enjoying Your security setup? Tell Your Neighbors! 🌟</h1>
+  <p>Reviews from real customers help neighbors know what to expect when they work with me. If I installed your security system, I'd appreciate you sharing your honest experience on my Tech Rahj Home Security Nextdoor page.</p>
   <div className="nextdoor-review-card">
    <HeartHandshake size={34}/>
    <h2>Your words make a difference.</h2>

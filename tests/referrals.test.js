@@ -15,7 +15,7 @@ for (const count of [1, 3, 10, 100]) {
     assert.equal(url.searchParams.get('body'), email.body);
     assert.match(email.subject, new RegExp(`${count} Friends$`));
     assert.ok(email.body.includes(`Name: ${customer.name}`));
-    assert.ok(email.body.includes(`Vivint Service Number: ${customer.service}`));
+    assert.ok(email.body.includes(`Security Service Number: ${customer.service}`));
     assert.equal((email.body.match(/REFERRAL #/g) || []).length, count);
     for (const entry of entries) for (const value of [entry.name, entry.phone, entry.city, entry.state, entry.method]) assert.ok(email.body.includes(value));
     assert.ok(email.body.includes('\r\n\r\n'));

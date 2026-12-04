@@ -5,7 +5,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ? pathToFileURL(process.env.PLAYWRIGHT_MODULE).href : 'playwright');
 await mkdir('test-results', { recursive: true });
-const origin = process.env.PWA_LIVE_URL || 'https://rogerwithvivint.com';
+const origin = process.env.PWA_LIVE_URL || 'https://techrahj.com';
 const context = await chromium.launchPersistentContext(`test-results/pwa-live-${Date.now()}`, {
   channel: process.env.PWA_BROWSER || 'msedge', headless: true, isMobile: true, hasTouch: true,
   viewport: { width: 393, height: 851 },
