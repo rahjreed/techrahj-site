@@ -32,6 +32,6 @@ export default function CostaRica() {
       </section>
       <section className="costa-thanks"><HeartHandshake size={32}/><h2>Whether You Can Help or Not, Thank You.</h2><p>Sarah and I appreciate you even taking the time to read this. I hope this page helps you find something useful, too. And if we make it to Costa Rica, I'll have a pretty unforgettable story to share.</p><button className="primary-button" onClick={() => triggerTextMsg('helping with your Costa Rica goal')}><MessageSquare size={18}/> TEXT ROGER</button><p className="costa-footnote">This is Roger's personal company-incentive goal. Nextdoor reviews are voluntary and should reflect your real experience. Referral credits depend on official program eligibility and approval. There is no charge simply to ask about available options.</p></section>
     </main>
-    <footer className="costa-footer"><p>Authorized Dealer · Roger Reed · Smart Security Expert</p><a href="/#home">Back to customer hub <ArrowUpRight size={16}/></a><small>For official security account support or billing call {PROVIDER_SUPPORT_PHONE}.</small><LegalFooter/></footer>
+    <footer className="costa-footer"><p>TECH RAHJ · Roger Reed · Smart Security Expert</p><a href="/#home">Back to customer hub <ArrowUpRight size={16}/></a><small>For official security account support or billing call {PROVIDER_SUPPORT_PHONE}.</small><LegalFooter/></footer>
   </div>;
 }
