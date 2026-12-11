@@ -1,6 +1,6 @@
 // Browser-only promotional interest countdown. Not proof of identity or eligibility.
-export const VEGAS_WINDOW_MS = 90 * 24 * 60 * 60 * 1000;
-export const VEGAS_STORAGE_KEY = 'roger-vegas-window-start-v1';
+export const VEGAS_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+export const VEGAS_STORAGE_KEY = 'roger-vegas-window-start-v2';
 export function readVegasStart(storage, now = Date.now()) {
   const raw = storage?.getItem(VEGAS_STORAGE_KEY);
   const stored = raw == null ? NaN : Number(raw);
