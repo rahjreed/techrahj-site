@@ -10,7 +10,7 @@ function fakeStorage() {
   };
 }
 
-test('first view saves a single fixed 90-day start timestamp', () => {
+test('first view saves a single fixed 7-day start timestamp', () => {
   const storage = fakeStorage(), first = 1794500000000;
   assert.equal(readVegasStart(storage, first), first);
   assert.equal(storage.getItem(VEGAS_STORAGE_KEY), String(first));
@@ -19,8 +19,8 @@ test('first view saves a single fixed 90-day start timestamp', () => {
 test('countdown decreases across return visits and never resets after expiry', () => {
   const storage = fakeStorage(), first = 1794500000000;
   const started = readVegasStart(storage, first);
-  assert.equal(vegasTimeLeft(started, first).days, 90);
-  assert.equal(vegasTimeLeft(started, first + 86400000).days, 89);
+  assert.equal(vegasTimeLeft(started, first).days, 7);
+  assert.equal(vegasTimeLeft(started, first + 86400000).days, 6);
   assert.equal(vegasTimeLeft(started, first + VEGAS_WINDOW_MS).expired, true);
   assert.equal(vegasTimeLeft(readVegasStart(storage, first + VEGAS_WINDOW_MS + 1000), first + VEGAS_WINDOW_MS + 1000).expired, true);
 });
@@ -29,3 +29,5 @@ test('invalid timestamps create fresh local start rather than displaying broken 
   storage.setItem(VEGAS_STORAGE_KEY, 'invalid');
   assert.equal(readVegasStart(storage, 1794500000000), 1794500000000);
 });
+
+test('new seven-day campaign ignores old 90-day start',()=>{const storage=fakeStorage();storage.setItem('roger-vegas-window-start-v1','1794500000000');assert.equal(readVegasStart(storage,1795500000000),1795500000000);assert.equal(VEGAS_WINDOW_MS,7*86400000);});
