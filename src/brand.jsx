@@ -2,7 +2,7 @@ import React from 'react';
 export const PHONE_NUMBER = '463-281-3454';
 export const PROVIDER_SUPPORT_PHONE = '800-216-5232';
 export const INSTAGRAM_URL = 'https://www.instagram.com/rogerwithvivint';
-export const TIKTOK_URL = 'https://www.tiktok.com/@rogerwithvivint';
+export const TIKTOK_URL = 'https://www.tiktok.com/@techrahj';
 export const SOCIAL_HANDLE = '';
 export const IMG_RAHJ_PROFILE = 'https://images.travelprox.com/techrahj/Rahjvivint.png';
 export const IMG_PRO_INSTALL = 'https://www.vivint.com/sites/default/files/styles/desktop_1600_hq/public/image/2024-01/ProInstall-1-Full-1600.jpg.webp?itok=FY9zy1nT';
