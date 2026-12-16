@@ -71,6 +71,7 @@ export default function Hub() {
           <div className="welcome-copy">
             <span className="welcome-badge"><span /> YOUR HOME. YOUR BENEFITS.</span>
             <h1>Make More of Your Smart Home.<br /><span>Refer Friends. Share Your Experience.</span></h1>
+            <div style={{marginBottom:24}}><a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="primary-button hero-button" style={{background:'#101114',borderColor:'#43d9d0',color:'#fff',width:'100%',maxWidth:360,boxShadow:'0 4px 18px #25f4ee18'}}><TikTokIcon className="w-6 h-6" /> WATCH ME ON TIKTOK <ArrowUpRight size={18} /></a></div>
             <p>Your system is installed, but your connection with Roger doesn't end there. Explore eligible referral rewards, leave Roger an honest Nextdoor review if you enjoyed your installation, and keep helpful resources close whenever you need them.</p>
             <div className="campaign-hero-actions">
               <a href="#refer" className="primary-button hero-button"><Users size={20} /> EXPLORE REFERRAL REWARDS <ArrowRight size={20} /></a>
