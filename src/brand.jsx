@@ -10,7 +10,7 @@ export const triggerTextMsg = (note = 'a smart home consultation') => {
   window.location.href = `sms:14632813454?body=${encodeURIComponent('I saw your website and I am interested in: ' + note)}`;
 };
 export const SecurityLogo = ({ className = "h-6 text-white" }) => (
-  <span className={className} style={{display:"inline-flex",alignItems:"center",width:"auto",fontWeight:850,letterSpacing:"-.035em",fontSize:"21px",whiteSpace:"nowrap"}}>TECH<span style={{color:"#ff9142",marginLeft:4}}>RAHJ</span></span>
+  <span className={className} style={{display:"inline-flex",flexDirection:"column",alignItems:"center",justifyContent:"center",width:"auto",fontWeight:850,letterSpacing:"-.035em",fontSize:"21px",lineHeight:1,whiteSpace:"nowrap",height:"auto"}}><span>TECH<span style={{color:"#ff9142",marginLeft:4}}>RAHJ</span></span><span style={{fontSize:"10px",letterSpacing:".23em",marginTop:4}}>SECURITY</span></span>
 );
 
 export const InstagramIcon = ({ className = "w-4 h-4" }) => (
